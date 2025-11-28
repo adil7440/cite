@@ -1,14 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <header>
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="8" fill="#4A3AFF"/>
+                <circle cx="13" cy="20" r="2" fill="white"/>
+                <circle cx="20" cy="20" r="2" fill="white"/>
+                <circle cx="27" cy="20" r="2" fill="white"/>
+            </svg>
+            <h1>Mood tracker</h1>
+        </div>
+        <div class="user-profile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq2h_Y1o_n_VEcn2A5fLw7I9zC-im2-uILiQ&s" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+        </div>
+    </header>
+
+    <main>
+        <section class="greeting">
+            <h2>Hello, Lisa!</h2>
+            <p>How are you feeling today?</p>
+            <p class="date">Wednesday, April 16th, 2025</p>
+            <button id="logMoodBtn">Log today's mood</button>
+        </section>
+
+        <div class="dashboard">
+            <div class="summary">
+                <div class="average-mood">
+                    <h3>Average Mood <span class="timeframe">(Last 5 check-ins)</span></h3>
+                    <div class="card">
+                        <p class="mood">😐 Neutral</p>
+                        <p class="comparison">→ Same as the previous 5 check-ins</p>
+                    </div>
+                </div>
+                <div class="average-sleep">
+                    <h3>Average Sleep <span class="timeframe">(Last 5 check-ins)</span></h3>
+                    <div class="card">
+                        <p class="sleep">😴 5-6 Hours</p>
+                        <p class="comparison">↗ It increases from the previous 5 check-ins</p>
+                    </div>
+                </div>
+            </div>
+            <div class="trends">
+                <h3>Mood and sleep trends</h3>
+                <div class="chart-container">
+                    <canvas id="moodSleepChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="moodModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="question1">
+                <h2>Log your mood</h2>
+                <h3>How was your mood today?</h3>
+                <form id="moodForm">
+                    <label><input type="radio" name="mood" value="5"> Very Happy 😄</label>
+                    <label><input type="radio" name="mood" value="4"> Happy 😊</label>
+                    <label><input type="radio" name="mood" value="3"> Neutral 😐</label>
+                    <label><input type="radio" name="mood" value="2"> Sad 😟</label>
+                    <label><input type="radio" name="mood" value="1"> Very Sad 😢</label>
+                    <button type="button" id="continueBtn">Continue</button>
+                </form>
+            </div>
+            <div id="question2" style="display: none;">
+                <h2>Log your mood</h2>
+                <h3>How was your productivity today?</h3>
+                <form id="productivityForm">
+                    <label><input type="radio" name="productivity" value="5"> Very Productive</label>
+                    <label><input type="radio" name="productivity" value="4"> Productive</label>
+                    <label><input type="radio" name="productivity" value="3"> Neutral</label>
+                    <label><input type="radio" name="productivity" value="2"> Unproductive</label>
+                    <label><input type="radio" name="productivity" value="1"> Very Unproductive</label>
+                    <button type="button" id="continueBtn2">Continue</button>
+                </form>
+            </div>
+            <div id="question3" style="display: none;">
+                <h2>Log your mood</h2>
+                <h3>How was your sleep last night?</h3>
+                <form id="sleepForm">
+                    <label><input type="radio" name="sleep" value="5"> More than 8 hours</label>
+                    <label><input type="radio" name="sleep" value="4"> 7-8 hours</label>
+                    <label><input type="radio" name="sleep" value="3"> 5-6 hours</label>
+                    <label><input type="radio" name="sleep" value="2"> 3-4 hours</label>
+                    <label><input type="radio" name="sleep" value="1"> Less than 3 hours</label>
+                    <button type="button" id="continueBtn3">Continue</button>
+                </form>
+            </div>
+            <div id="question4" style="display: none;">
+                <h2>Log your mood</h2>
+                <h3>How was your diet today?</h3>
+                <form id="dietForm">
+                    <label><input type="radio" name="diet" value="5"> Very Healthy</label>
+                    <label><input type="radio" name="diet" value="4"> Healthy</label>
+                    <label><input type="radio" name="diet" value="3"> Neutral</label>
+                    <label><input type="radio" name="diet" value="2"> Unhealthy</label>
+                    <label><input type="radio" name="diet" value="1"> Very Unhealthy</label>
+                    <button type="button" id="submitBtn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
